@@ -118,19 +118,8 @@ echo
 SCRIPT_DIR="$(pwd)"
 ROUTER_AGENTS_MD="$SCRIPT_DIR/AGENTS.md"
 
-wire_global() {
-  local target="$1" label="$2"
-  mkdir -p "$(dirname "$target")"
-  if [ -L "$target" ] || [ ! -e "$target" ]; then
-    ln -sf "$ROUTER_AGENTS_MD" "$target"
-    echo "✓ $label: linked $target -> $ROUTER_AGENTS_MD"
-  elif ! grep -qE "dori:start|$ROUTER_AGENTS_MD" "$target" 2>/dev/null; then
-    { printf '\n<!-- dori:start -->\n'; cat "$ROUTER_AGENTS_MD"; printf '<!-- dori:end -->\n'; } >> "$target"
-    echo "✓ $label: appended pointer to existing $target"
-  else
-    echo "✓ $label: already wired ($target)"
-  fi
-}
+# shellcheck source=scripts/wire-global.sh
+. "$SCRIPT_DIR/scripts/wire-global.sh"
 
 [ -d "$HOME/.claude" ] && wire_global "$HOME/.claude/CLAUDE.md" "Claude Code"
 [ -d "$HOME/.codex" ] && wire_global "$HOME/.codex/AGENTS.md" "Codex CLI"
