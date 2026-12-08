@@ -61,6 +61,8 @@ anything else going on in this session, wait for the "Dori" prefix.
 
 ## Process: no formal spec scaffolding here
 
+**Ship:** branch off `origin/main`, open a PR to `main`, and merge it once CI passes.
+
 This repo does not use `dori-build-system`'s `requirements.yaml` /
 `tech-constraints.yaml` / `verification-record.yaml` process (dropped
 2026-09-01). That scaffolding earns its cost on the real Dori product — large,
